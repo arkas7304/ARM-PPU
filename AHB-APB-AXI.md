@@ -118,14 +118,21 @@ VERSION A:
 24. Exclusive access vs Locked access -
      
     
+AXI2(WITHDRAWN)-> AXI3 (READ/WRITE ADDRESS WAS single channel - so ARID must ensure read and write ordered as per issue. no longer in axi3). exclusive and lock was different
 
+AXI4 -
+   BU256 - 4 more bits - 256 len- yet same restriction - 256 INCR only. exclusive INCR 16. IF cacche [1] is set then breaking the burst is allowed.
+   User 
+   QOS
+   Ordering info
+   Region def.
+   Write-response req : AXI3 write response after write data itself - in case of Address arriving later - wrong may be logically abstract level.  Address also to be there. so both aw W pair and WLAST.
+   Interleaving
+   locked
+   AxCache
 
-
-
-
-
-
-
+AXI4-LITE - APB like - 1 burst - No narrow transfer. 32-bit, 64 bit. no cache no exclusive access.
+but out od order still there.
 
 
 13.  for beat_length 1 and INCR beath length shall be ignored
